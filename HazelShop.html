@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hazel Chocolate | Shop</title>
+    <!-- Linked master external stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h2>Hazel Chocolate</h2>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="HazelShop.html">Shop</a>
+            <a href="CustomBar.html">Custom Bar</a>
+            <a href="HazelAbout.html">About</a>
+        </nav>
+        <div class="cart-btn" onclick="toggleCart()">
+            🛒 (<span id="cartCount">0</span>)
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>Luxury Chocolate Collection</h1>
+        <p class="tagline">Here is a collection of all of our finest chocolates</p>
+    </section>
+
+    <div class="shop-controls">
+        <!-- SEARCH BAR -->
+        <input type="text" id="searchInput" placeholder="Search chocolates..." onkeyup="filterProducts()">
+        
+        <!-- CATEGORY BAR -->
+        <div class="categories">
+            <button onclick="setCategory('all')" class="active">All</button>
+            <button onclick="setCategory('bars')">Bars</button>
+            <button onclick="setCategory('special')">Special</button>
+            <button onclick="setCategory('snacks')">Snacks</button>
+            <button onclick="setCategory('deals')">Deals</button>
+            <button onclick="setCategory('favorites')">Favorites</button>
+        </div>
+    </div>
+
+    <section class="shop-section">
+        <div class="products">
+            <div class="card" onclick="openProduct('Hazelnut Delight', 'Smooth milk chocolate with roasted hazelnuts.')" data-category="bars">
+                <button class="fav-btn" onclick="event.stopPropagation(); toggleFavorite('Hazelnut Delight', this)"> ♡ </button>
+                <h3>Hazelnut Delight</h3>
+                <div class="bottom">
+                    <div class="price">$6.95</div>
+                    <button class="buy-btn" onclick="event.stopPropagation(); addToCart('Hazelnut Delight',6.95);">Add</button>
+                </div>
+            </div>
+            
+            <div class="card" onclick="openProduct('Classic Milk Chocolate', 'Traditional smooth milk chocolate.')" data-category="bars">
+                <button class="fav-btn" onclick="event.stopPropagation(); toggleFavorite('Classic Milk Chocolate', this)"> ♡ </button>
+                <h3>Classic Milk Chocolate</h3>
+                <div class="bottom">
+                    <div class="price">$4.95</div>
+                    <button class="buy-btn" onclick="event.stopPropagation(); addToCart('Classic Milk Chocolate',4.95);">Add</button>
+                </div>
+            </div>
+            
+            <div class="card" onclick="openProduct('Caramel Milk Chocolate', 'Smooth milk chocolate with a light caramel filling.')" data-category="bars snacks">
+                <button class="fav-btn" onclick="event.stopPropagation(); toggleFavorite('Caramel Milk Chocolate', this)"> ♡ </button>
+                <h3>Caramel Milk Chocolate</h3>
+                <div class="bottom">
+                    <div class="price">$7.45</div>
+                    <button class="buy-btn" onclick="event.stopPropagation(); addToCart('Caramel Milk Chocolate',7.45);">Add</button>
+                </div>
+            </div>
+            
+            <div class="card" onclick="openProduct('Velvet White Chocolate', 'Creamy and smooth white chocolate.')" data-category="bars">
+                <button class="fav-btn" onclick="event.stopPropagation(); toggleFavorite('Velvet White Chocolate', this)"> ♡ </button>
+                <h3>Velvet White Chocolate</h3>
+                <div class="bottom">
+                    <div class="price">$5.45</div>
+                    <button class="buy-btn" onclick="event.stopPropagation(); addToCart('Velvet White Chocolate',5.45);">Add</button>
+                </div>
+            </div>
+            
+            <div class="card" onclick="openProduct('Rich Dark Chocolate', 'Strong and firm chocolate with a bold taste.')" data-category="bars">
+                <button class="fav-btn" onclick="event.stopPropagation(); toggleFavorite('Rich Dark Chocolate', this)"> ♡ </button>
+                <h3>Rich Dark Chocolate</h3>
+                <div class="bottom">
+                    <div class="price">$6.45</div>
+                    <button class="buy-btn" onclick="event.stopPropagation(); addToCart('Rich Dark Chocolate',6.45);">Add</button>
+                </div>
+            </div>
+            
+            <div class="card" onclick="openProduct('Cookies & Cream Crunch', 'White chocolate with hand-crushed cookies.')" data-category="bars snacks">
+                <button class="fav-btn" onclick="event.stopPropagation(); toggleFavorite('Cookies & Cream Crunch', this)"> ♡ </button>
+                <h3>Cookies & Cream Crunch</h3>
+                <div class="bottom">
+                    <div class="price">$7.25</div>
+                    <button class="buy-btn" onclick="event.stopPropagation(); addToCart('Cookies & Cream Crunch',7.25);">Add</button>
+                </div>
+            </div>
+            
+            <div class="card" onclick="openProduct('Petrified Chocolate Pop', 'Multi-layer chocolate pop with a caramel & chocolate center.')" data-category="special">
+                <button class="fav-btn" onclick="event.stopPropagation(); toggleFavorite('Petrified Chocolate Pop', this)"> ♡ </button>
+                <h3>Petrified Chocolate Pop</h3>
+                <div class="bottom">
+                    <div class="price">$3.99</div>
+                    <button class="buy-btn" onclick="event.stopPropagation(); addToCart('Petrified Chocolate Pop',3.99);">Add</button>
+                </div>
+            </div>
+            
+            <div class="card" onclick="openProduct('Chocolate Bark', 'Firm dark chocolate pieces with hazelnuts, almonds, and peanuts.')" data-category="special snacks">
+                <button class="fav-btn" onclick="event.stopPropagation(); toggleFavorite('Chocolate Bark', this)"> ♡ </button>
+                <h3>Chocolate Bark</h3>
+                <div class="bottom">
+                    <div class="price">$4.80</div>
+                    <button class="buy-btn" onclick="event.stopPropagation(); addToCart('Chocolate Bark',4.80);">Add</button>
+                </div>
+            </div>
+            
+            <div class="card" onclick="openProduct('Hazelnut Squares (5 piece)', 'Small chocolate squares with roasted hazelnuts & caramel.')" data-category="special snacks">
+                <button class="fav-btn" onclick="event.stopPropagation(); toggleFavorite('Hazelnut Squares (5 piece)', this)"> ♡ </button>
+                <h3>Hazelnut Squares (5 piece)</h3>
+                <div class="bottom">
+                    <div class="price">$5.00</div>
+                    <button class="buy-btn" onclick="event.stopPropagation(); addToCart('Hazelnut Squares (5 piece)',5.00);">Add</button>
+                </div>
+            </div>
+            
+            <div class="card" onclick="openProduct('Crackle Chocolate', 'Creamy milk chocolate with wafers and puffed rice.')" data-category="special">
+                <button class="fav-btn" onclick="event.stopPropagation(); toggleFavorite('Crackle Chocolate', this)"> ♡ </button>
+                <h3>Crackle Chocolate</h3>
+                <div class="bottom">
+                    <div class="price">$3.00</div>
+                    <button class="buy-btn" onclick="event.stopPropagation(); addToCart('Crackle Chocolate',3.00);">Add</button>
+                </div>
+            </div>
+            
+            <div class="card" onclick="openProduct('Snack Lover Pack', 'Two caramel milk chocolate bars, two chocolate bark, two cookies & cream crunches, and 10 hazelnut squares')" data-category="deals snacks">
+                <button class="fav-btn" onclick="event.stopPropagation(); toggleFavorite('Snack Lover Pack', this)"> ♡ </button>
+                <h3>Snack Lover Pack</h3>
+                <div class="bottom">
+                    <div class="price">$39.20</div>
+                    <button class="buy-btn" onclick="event.stopPropagation(); addToCart('Snack Lover Pack',39.20);">Add</button>
+                </div>
+            </div>
+            
+            <div class="card" onclick="openProduct('Nothin But Bars', 'A milk chocolate bar, a caramel milk chocolate bar, a cookies & cream crunch, a velvet white chocolate bar, and a rich dark chocolate bar.')" data-category="deals bars">
+                <button class="fav-btn" onclick="event.stopPropagation(); toggleFavorite('Nothin But Bars', this)"> ♡ </button>
+                <h3>Nothin But Bars</h3>
+                <div class="bottom">
+                    <div class="price">$30.00</div>
+                    <button class="buy-btn" onclick="event.stopPropagation(); addToCart('Nothin But Bars',30.00);">Add</button>
+                </div>
+            </div>
+            
+            <div class="card" onclick="openProduct('Valentines Pack', 'A set of Hazelnut Squares and 5 Petrified Chocolate Pops.')" data-category="deals">
+                <button class="fav-btn" onclick="event.stopPropagation(); toggleFavorite('Valentines Pack', this)"> ♡ </button>
+                <h3>Valentines Pack</h3>
+                <div class="bottom">
+                    <div class="price">$19.96</div>
+                    <button class="buy-btn" onclick="event.stopPropagation(); addToCart('Valentines Pack',19.96);">Add</button>
+                </div>
+            </div>
+        </div>
+        <p id="noResults" style="display:none; margin-top:20px; color:#777; font-size:18px;"> 😕 No chocolates found… try another search! </p>
+    </section>
+
+    <!-- CART SYSTEM OVERLAY -->
+    <div class="cart-overlay" id="cart" onclick="outsideClick(event)">
+        <div class="cart-panel">
+            <div class="inline-container">
+                <h2>Your Cart</h2>
+                <button class="checkout-btn" style="background:#b23a48;" onclick="openClear()">Clear Cart</button>
+            </div>
+            <div id="cartItems" class="cart-items"></div>
+            <div class="cart-footer">
+                <div class="cart-total">Total: $<span id="total">0.00</span></div>
+                <button class="checkout-btn" onclick="openPayment()">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAYMENT MODAL -->
+    <div class="checkout-modal" id="modal" onclick="closePayment(event)">
+        <div class="checkout-box">
+            <h2>Payment</h2>
+            <input id="card" placeholder="Card Number">
+            <input id="exp" placeholder="MM/YY">
+            <input id="cvc" placeholder="CVC">
+            <button class="checkout-btn" onclick="pay();">Pay Now</button>
+            <p id="delivery"></p>
+        </div>
+    </div>
+
+    <!-- CLEAR CONFIRMATION MODAL -->
+    <div class="checkout-modal" id="clearModal" onclick="closeClear(event)">
+        <div class="checkout-box">
+            <h2>Clear Cart?</h2>
+            <p>This will remove all items from your cart.</p>
+            <button class="checkout-btn" style="background:#b23a48;" onclick="confirmClear();"> Yes, Clear </button>
+            <button class="checkout-btn" style="margin-top:10px; background:#888;" onclick="closeClear();"> Cancel </button>
+        </div>
+    </div>
+
+    <!-- QUICK PRODUCT DETAIL VIEW MODAL -->
+    <div class="checkout-modal" id="productModal" onclick="closeProduct(event)">
+        <div class="checkout-box">
+            <h2 id="pName"></h2>
+            <p id="pDesc"></p>
+            <button class="checkout-btn" onclick="buyNow()">Buy Now</button>
+            <button class="checkout-btn" onclick="closeProduct()">Close</button>
+        </div>
+    </div>
+
+    <!-- Linked master external javascript logic -->
+    <script src="script.js"></script>
+
+    <footer>
+        © 2026 Hazel Chocolate
+    </footer>
+</body>
+</html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hazel Chocolate | Custom Bar</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<header>
+    <h2>Hazel Chocolate</h2>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="HazelShop.html">Shop</a>
+        <a href="CustomBar.html">Custom Bar</a>
+        <a href="HazelAbout.html">About</a>
+    </nav>
+</header>
+
+
+<main class="custom-page">
+
+    <!-- HERO -->
+    <section class="custom-hero">
+        <p class="eyebrow">CREATE SOMETHING YOURS</p>
+
+        <h1>Build Your Custom Chocolate</h1>
+
+        <p>
+            Choose your chocolate, add your favorite toppings,
+            and create a bar that's uniquely yours.
+        </p>
+    </section>
+
+
+    <div class="builder-layout">
+
+        <!-- LEFT: BUILDER -->
+        <section class="builder">
+
+            <!-- BASE -->
+            <div class="builder-section">
+
+                <div class="section-heading">
+                    <span class="step-number">1</span>
+
+                    <div>
+                        <h2>Choose Your Base</h2>
+                        <p>Start with your favorite chocolate.</p>
+                    </div>
+                </div>
+
+                <div class="choice-grid base-grid" id="baseOptions">
+
+                    <button
+                        class="choice-card base"
+                        onclick="selectBase(this, 'Milk', 5.00)"
+                    >
+                        <span class="choice-title">Milk</span>
+                        <span class="choice-description">
+                            Smooth and creamy
+                        </span>
+                        <span class="choice-price">$5.00</span>
+                    </button>
+
+
+                    <button
+                        class="choice-card base"
+                        onclick="selectBase(this, 'Dark', 5.50)"
+                    >
+                        <span class="choice-title">Dark</span>
+                        <span class="choice-description">
+                            Rich and bold
+                        </span>
+                        <span class="choice-price">$5.50</span>
+                    </button>
+
+
+                    <button
+                        class="choice-card base"
+                        onclick="selectBase(this, 'White', 5.25)"
+                    >
+                        <span class="choice-title">White</span>
+                        <span class="choice-description">
+                            Sweet and creamy
+                        </span>
+                        <span class="choice-price">$5.25</span>
+                    </button>
+
+
+                    <button
+                        class="choice-card marble-choice"
+                        onclick="setBaseMode(this, 'marble')"
+                    >
+                        <span class="choice-title">Marble Mode</span>
+                        <span class="choice-description">
+                            Blend two or more bases
+                        </span>
+                        <span class="choice-price">Custom</span>
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- TOPPINGS -->
+            <div class="builder-section">
+
+                <div class="section-heading">
+                    <span class="step-number">2</span>
+
+                    <div>
+                        <h2>Choose Your Toppings</h2>
+                        <p>Add up to 4 toppings.</p>
+                    </div>
+                </div>
+
+
+                <div class="choice-grid topping-grid" id="toppingOptions">
+
+                    <button
+                        class="choice-card topping"
+                        onclick="toggleTopping(this, 'Caramel', 1.00)"
+                    >
+                        <span class="choice-title">Caramel</span>
+                        <span class="choice-price">+$1.00</span>
+                    </button>
+
+
+                    <button
+                        class="choice-card topping"
+                        onclick="toggleTopping(this, 'Hazelnuts', 1.20)"
+                    >
+                        <span class="choice-title">Hazelnuts</span>
+                        <span class="choice-price">+$1.20</span>
+                    </button>
+
+
+                    <button
+                        class="choice-card topping"
+                        onclick="toggleTopping(this, 'Cookies', 1.10)"
+                    >
+                        <span class="choice-title">Cookies</span>
+                        <span class="choice-price">+$1.10</span>
+                    </button>
+
+
+                    <button
+                        class="choice-card topping"
+                        onclick="toggleTopping(this, 'Almonds', 1.10)"
+                    >
+                        <span class="choice-title">Almonds</span>
+                        <span class="choice-price">+$1.10</span>
+                    </button>
+
+
+                    <button
+                        class="choice-card topping"
+                        onclick="toggleTopping(this, 'Oreo Crumbs', 1.20)"
+                    >
+                        <span class="choice-title">Oreo</span>
+                        <span class="choice-price">+$1.20</span>
+                    </button>
+
+
+                    <button
+                        class="choice-card topping"
+                        onclick="toggleTopping(this, 'Sea Salt', 0.50)"
+                    >
+                        <span class="choice-title">Sea Salt</span>
+                        <span class="choice-price">+$0.50</span>
+                    </button>
+
+
+                    <button
+                        class="choice-card topping"
+                        onclick="toggleTopping(this, 'Cookie Dough', 1.30)"
+                    >
+                        <span class="choice-title">Cookie Dough</span>
+                        <span class="choice-price">+$1.30</span>
+                    </button>
+
+                </div>
+
+                <p id="toppingWarning" class="builder-warning"></p>
+
+            </div>
+
+
+            <!-- NAME -->
+            <div class="builder-section">
+
+                <div class="section-heading">
+                    <span class="step-number">3</span>
+
+                    <div>
+                        <h2>Name Your Creation</h2>
+                        <p>Give your chocolate bar a name.</p>
+                    </div>
+                </div>
+
+                <div class="name-input-wrapper">
+
+                    <label for="customName">
+                        Creation Name
+                    </label>
+
+                    <input
+                        id="customName"
+                        maxlength="20"
+                        type="text"
+                        placeholder="Custom Bar"
+                    >
+
+                    <span class="character-limit">
+                        Maximum 20 characters
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT: SUMMARY -->
+        <aside class="creation-summary">
+
+            <div class="summary-header">
+                <p class="eyebrow">YOUR CREATION</p>
+                <h2>Custom Bar</h2>
+            </div>
+
+
+            <div class="summary-preview">
+
+                <div class="chocolate-preview">
+                    <div class="preview-inner"></div>
+                </div>
+
+                <p class="preview-label">
+                    Hazel Chocolate
+                </p>
+
+            </div>
+
+
+            <div class="summary-details">
+
+                <div class="summary-row">
+                    <span>Selection</span>
+                    <span id="summaryText">No selection yet</span>
+                </div>
+
+            </div>
+
+
+            <div class="summary-total">
+
+                <span>Total</span>
+
+                <strong>
+                    $<span id="price">0.00</span>
+                </strong>
+
+            </div>
+
+
+            <button
+                class="add-btn"
+                id="addBtn"
+                onclick="addCustom()"
+            >
+                Add to Cart
+            </button>
+
+            <p class="summary-note">
+                Your custom creation will be saved to your cart.
+            </p>
+
+        </aside>
+
+    </div>
+
+</main>
+
+
+<script src="script.js"></script>
+
+<footer>
+        © 2026 Hazel Chocolate
+</footer>
+
+</body>
+</html>
